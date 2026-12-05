@@ -12,7 +12,7 @@ type ProductResponse struct {
 	Slug        string    `json:"slug"`
 	Name        string    `json:"name"`
 	Description string    `json:"description"`
-	Price       float64   `json:"price"`
+	Price       Price     `json:"price"`
 	Category    string    `json:"category"`
 	ImageUrl    string    `json:"imageUrl"`
 	Stock       int       `json:"stock"`
@@ -75,7 +75,7 @@ func NewProductResponse(e entities.ProductEntity) ProductResponse {
 		Slug:        e.Slug,
 		Name:        e.Name,
 		Description: e.Description,
-		Price:       e.Price,
+		Price:       Price{Cents: e.PriceCents},
 		Category:    e.Category,
 		ImageUrl:    e.ImageUrl,
 		Stock:       e.Stock,
