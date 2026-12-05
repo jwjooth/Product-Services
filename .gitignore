@@ -4,6 +4,3 @@
 *.test
 *.out
 bin/
-dist/
-docs/
-.vercel
